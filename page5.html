@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accordion Menu</title>
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #4CAF50;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+       
+        .accordion-header {
+            background-color: #4CAF50; 
+            color: white;
+            padding: 15px;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            text-align: left;
+            margin-top: 10px;
+            font-size: 18px;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        .accordion-header:hover {
+            background-color: #45a049;
+        }
+        
+       
+        .accordion-content {
+            padding: 0 15px;
+            background-color: #e6ffe6; 
+            border: 1px solid #4CAF50;
+            border-top: none;
+            border-radius: 0 0 4px 4px;
+            overflow: hidden;
+            
+           
+            display: none; 
+        }
+        .accordion-content p {
+            padding: 15px 0;
+            line-height: 1.6;
+            color: #333;
+        }
+    </style>
+    
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Interactive Accordion Menu</h1>
+
+        <div class="accordion-header">BLA 1</div>
+        <div class="accordion-content">
+            <p>BLA BLA BLA BLA BLA </p>
+        </div>
+
+        <div class="accordion-header">BLA 2</div>
+        <div class="accordion-content">
+            <p>BLA BLA BLA BLA BLA BLA BLA BLA BLA BLA </p>
+        </div>
+
+        <div class="accordion-header">BLA 3</div>
+        <div class="accordion-content">
+            <p>BLA BLA BLA BLA BLA BLA BLA BLA BLA BLA BLA BLA BLA BLA BLA </p>
+        </div>
+
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            
+            $(".accordion-header").click(function() {
+                
+          
+                const $currentPanel = $(this).next(".accordion-content");
+                
+                
+                $currentPanel.slideToggle(300);
+                
+               
+                $(".accordion-content").not($currentPanel).slideUp(300);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Part 1</title>
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #333;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .target-box {
+            margin-bottom: 15px;
+            padding: 15px;
+            border: 2px solid #ccc; 
+            border-left: 5px solid #007bff;
+            border-radius: 4px;
+            background-color: #f9f9f9;
+            transition: all 0.3s ease;
+        }
+        .target-box p {
+            margin: 5px 0;
+        }
+        hr {
+            margin: 20px 0;
+            border: 0;
+            border-top: 1px solid #eee;
+        }
+        button {
+            margin-bottom: 20px;
+            padding: 10px 15px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+           
+        }
+        a {
+            color: white;
+            text-decoration: none;
+        }
+    </style>
+    
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body>
+    
+    <div class="container">
+        <h1>Part 1</h1>
+
+        <div id="id-target" class="target-box">
+            <p style="font-weight: bold;">1. Target by ID (#id-target)</p>
+            <p class="original-text">Original Text </p>
+        </div>
+        
+        <hr>
+
+        <div class="class-target target-box" id="box-2a">
+            <p style="font-weight: bold;">2a. Target by Class (.class-target)</p>
+            <p>Original HTML</p>
+        </div>
+        <div class="class-target target-box" id="box-2b">
+            <p style="font-weight: bold;">2b. Another element with the same class.</p>
+            <p>Original HTML text</p>
+        </div>
+
+        <hr>
+
+        <h2>3. Target by Tag (h2)</h2>
+       <button><a href="page2.html">PAGE2</a></button>
+    </div>
+
+    <script>
+        // Task 0
+        $(document).ready(function() {
+          
+            console.log("jQuery is ready!"); 
+
+            // Task 1
+            
+            $("#id-target .original-text").text(" replaced by ID selector ");
+            
+       
+            $(".class-target p:last-child").html("replaced by Class selector");
+            
+            $("h2").css({
+                "color": "#d9534f", 
+                "background-color": "#f9e7e7",
+                "padding": "5px",
+                "border-radius": "4px",
+                "text-decoration": "none"
+            });
+      
+            $("#box-2a").css("border-color", "#5cb85c")
+                        .css("border-left-color", "#5cb85c");
+
+        });
+    </script>
+</body>
+</html>

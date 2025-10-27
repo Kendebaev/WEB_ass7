@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Part 2</title>
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #333;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        h2 {
+            margin-top: 25px;
+            padding-bottom: 5px;
+            border-bottom: 1px dashed #ddd;
+        }
+        .target-box {
+            margin-bottom: 15px;
+            padding: 15px;
+            border: 2px solid #ccc; 
+            border-left: 5px solid #007bff;
+            border-radius: 4px;
+            background-color: #f9f9f9;
+            transition: all 0.3s ease; 
+        }
+        .target-box p {
+            margin: 5px 0;
+        }
+        hr {
+            margin: 20px 0;
+            border: 0;
+            border-top: 1px solid #eee;
+        }
+
+       
+        .slide-trigger {
+            background-color: #5cb85c;
+            color: white;
+            padding: 10px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        #slide-panel {
+            padding: 15px;
+            background-color: #e6ffe6;
+            border: 1px solid #5cb85c;
+            border-top: none;
+            border-radius: 0 0 4px 4px;
+           
+            display: none; 
+        }
+       
+        button {
+            padding: 8px 15px;
+            margin-right: 10px;
+            cursor: pointer;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: background-color 0.2s;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+    
+  
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Part 2</h1>
+
+       
+        <div id="id-target" class="target-box">
+            <p style="font-weight: bold;">1. Target by ID (#id-target)</p>
+            <p class="original-text">Original Text </p>
+        </div>
+        
+        <hr>
+        
+      
+        <h2>Task 2: Visibility Methods</h2>
+        <div>
+            <button id="hide-btn">Hide</button>
+            <button id="show-btn">Show</button>
+            <button id="toggle-btn">Toggle</button>
+            <p id="visibility-target" style="padding: 10px; background-color: #ffdddd; border: 1px solid red; margin-top: 10px;">
+                I am the paragraph you can hide and show!
+            </p>
+        </div>
+
+        <hr>
+
+     
+        <h2>Task 3: Fade Methods</h2>
+        <div>
+            <button id="fadein-btn">Fade In</button>
+            <button id="fadeout-btn">Fade Out</button>
+            <button id="fadetoggle-btn">Fade Toggle</button>
+            <!-- Placeholder image for the fade effect -->
+            <img id="fade-target" 
+                 src="https://placehold.co/150x100/333333/FFFFFF?text=FADE" 
+                 alt="Fade Target" 
+                 style="margin-top: 10px; border-radius: 4px; display: none;"> 
+            <!-- Start display: none for fade-in effect -->
+        </div>
+
+        <hr>
+
+   
+        <h2>Task 4: Slide Methods</h2>
+        <div class="slide-trigger" id="slide-header">
+            Click to Slide Panel
+        </div>
+        <div id="slide-panel">
+            <p>This is the collapsible content.</p>
+            <p>It slides down and up using jQuery's powerful animation methods!</p>
+        </div>
+        <button id="slide-btn">Toggle Slide (Separate Button)</button>
+        <button><a href="page3.html">PAGE3</a></button>
+
+    </div>
+
+    <script>
+      
+        $(document).ready(function() {
+            console.log("jQuery is ready!"); 
+
+          
+            $("#id-target .original-text").text(" Part 1: Content replaced by ID selector.");
+            $(".class-target p:last-child").html("<strong>Part 1:</strong> Content replaced by Class selector.");
+            $("h2").css({
+                "color": "#d9534f", 
+                "text-decoration": "underline"
+            });
+            
+           
+
+         
+            $("#hide-btn").click(function() {
+                $("#visibility-target").hide(400);
+            });
+       
+            $("#show-btn").click(function() {
+                $("#visibility-target").show("slow"); 
+            });
+
+
+          
+            $("#toggle-btn").click(function() {
+                $("#visibility-target").toggle(600);
+            });
+
+
+        
+            $("#fadein-btn").click(function() {
+                $("#fade-target").fadeIn(800); 
+            });
+
+
+            $("#fadeout-btn").click(function() {
+                $("#fade-target").fadeOut(800);
+            });
+
+  
+            $("#fadetoggle-btn").click(function() {
+                $("#fade-target").fadeToggle(800);
+            });
+
+
+            
+            $("#slide-header").click(function() {
+                $("#slide-panel").slideToggle(400);
+            });
+
+          
+            $("#slide-btn").click(function() {
+                $("#slide-panel").slideToggle(400);
+            });
+            
+            
+        });
+    </script>
+</body>
+</html>

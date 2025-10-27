@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Part 4</title>
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #333;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        h2 {
+            margin-top: 25px;
+            padding-bottom: 5px;
+            border-bottom: 1px dashed #ddd;
+        }
+        hr {
+            margin: 20px 0;
+            border: 0;
+            border-top: 1px solid #eee;
+        }
+        button {
+            padding: 8px 15px;
+            margin-right: 10px;
+            cursor: pointer;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: background-color 0.2s;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+ 
+        #animation-box {
+            width: 50px;
+            height: 50px;
+            background-color: #ff5733; 
+            position: relative; 
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        .animation-area {
+            border: 1px dashed #aaa;
+            padding: 20px;
+            margin-bottom: 30px;
+            min-height: 200px; 
+        }
+    </style>
+    
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Part 4</h1>
+
+        <h2>Task 8 & 10: Basic and Combined Animation</h2>
+        <button id="basic-animate-btn">Basic (Size/Position)</button>
+        <button id="combined-animate-btn" style="background-color: #008080;">Combined (Opacity/Size/Move)</button>
+        <button id="reset-btn">Reset Box</button>
+        
+        <div class="animation-area">
+            <div id="animation-box"></div>
+        </div>
+        
+        <hr>
+        
+        <h2>Task 9: Sequential Animations </h2>
+        <button id="sequential-animate-btn" style="background-color: #5cb85c;">Start Sequence</button>
+        
+        <div class="animation-area">
+            </div>
+              <button><a href="page5.html">PAGE5</a></button>
+        
+    </div>
+
+    <script>
+
+        const originalState = {
+            width: '50px',
+            height: '50px',
+            left: '0px',
+            top: '0px',
+            opacity: 1,
+            backgroundColor: '#ff5733'
+        };
+
+        $(document).ready(function() {
+            console.log("jQuery is ready!"); 
+            
+         
+            function resetBox() {
+                $("#animation-box").stop(true, true).css(originalState);
+            }
+
+
+            $("#reset-btn").click(resetBox);
+
+          
+            // Task 8
+           
+            $("#basic-animate-btn").click(function() {
+                resetBox(); 
+                
+                
+                $("#animation-box").animate({
+                    width: '100px',     
+                    height: '100px',
+                    left: '200px',      
+                    top: '50px'
+                }, 1000); // duration: 1000ms =1 s
+            });
+
+          
+            // Task 9
+            
+            $("#sequential-animate-btn").click(function() {
+                resetBox();
+                
+                const box = $("#animation-box");
+                const duration = 500;
+                
+              
+                box.animate({ left: '250px' }, duration)
+                   
+                  
+                   .animate({ top: '100px' }, duration) 
+                   
+                 
+                   .animate({ width: '20px', height: '20px', backgroundColor: '#dc3545' }, duration)
+                   
+                 
+                   .animate(originalState, 1000);
+                   
+                   
+            });
+
+          
+            $("#combined-animate-btn").click(function() {
+                resetBox();
+                
+            
+                $("#animation-box").animate({
+                    left: '150px',
+                    top: '0px',
+                    width: '150px',
+                    height: '150px',
+                    opacity: 0.2, 
+                    backgroundColor: '#008080' 
+                }, 1500, function() {
+                   
+                    console.log("Combined animation complete!");
+                });
+            });
+            
+          
+        });
+    </script>
+</body>
+</html>
